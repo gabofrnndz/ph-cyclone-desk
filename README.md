@@ -14,3 +14,16 @@ Data is saved in your browser. Uploaded map images are not saved.
 
 ## Added features
 Province signals and rainfall levels (estimated from province center points), signal overrides (marked *), 120-hour forecast cones, season archive with track replay, CSV exports and a custom name list.
+
+## Files
+- app.js: map, storms, bulletins
+- features.js: province warnings, cones, archive
+- sim.js: climate, steering, modes, seasons, p5.js structure view
+
+The climate and steering model is a simplified game model, not a forecast.
+
+Update 4: forecast track and cone follow the steering flow; forecast table shows projected winds.
+
+## Warnings (warnings.js)
+City and municipal shading for wind signals, rainfall, weather advisory, storm surge, Metro Manila impact-based warnings and general flood advisory, plus river basin levels.
+All triggers are simplified game estimates, not PAGASA methods. Boundaries: github.com/faeldon/philippines-json-maps (MIT, see data/).

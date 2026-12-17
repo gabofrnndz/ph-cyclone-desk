@@ -31,8 +31,7 @@ function render(){
   L.polyline(s.track,{color:col}).addTo(layer);
   const tip=document.createElement('span');tip.textContent=s.local;
   L.circleMarker([s.lat,s.lng],{radius:8+cls(s.wind)[2]*2,color:col,fillOpacity:.7}).bindTooltip(tip).on('click',()=>{S.sel=s.id;render()}).addTo(layer);
-  const r=s.dir*Math.PI/180,d=s.spd*24/111;
-  L.polyline([[s.lat,s.lng],[s.lat+d*Math.cos(r),s.lng+d*Math.sin(r)/Math.cos(s.lat*Math.PI/180)]],{color:col,dashArray:'4'}).addTo(layer)}
+ }
  const s=cur();$('edit').hidden=!s;
  if(s){for(const k of ['local','intl','sid','wind','dir','spd'])$(k).value=s[k];
   const c=cls(s.wind);$('info').textContent=`${c[0]}. About ${press(s.wind)} hPa. ${s.lat.toFixed(1)}°N, ${s.lng.toFixed(1)}°E. Highest possible wind signal: ${c[2]||'none'}.`;
