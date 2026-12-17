@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PH Cyclone Desk</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>PH Cyclone Desk</h1><time id="clock"></time><p>Fictional simulation. Not a PAGASA product.</p></header>
+<main><div id="map"></div><aside>
+<section><button id="add">Add cyclone</button> <button id="step">Advance 3 hours</button> <button id="endless">Start endless mode</button><p id="hint">Add a cyclone to begin.</p></section>
+<section><h2>Systems</h2><select id="list"></select>
+<div id="edit"><label>Local name<input id="local"></label><label>International name<input id="intl"></label><label>Simulation ID<input id="sid"></label>
+<label>Winds (km/h)<input id="wind" type="number" min="0" max="350"></label><label>Heading (degrees)<input id="dir" type="number" min="0" max="359"></label><label>Speed (km/h)<input id="spd" type="number" min="0" max="80"></label>
+<p id="info"></p><canvas id="chart" height="110"></canvas><button id="pdf">Issue bulletin (PDF)</button> <button id="del">Delete</button></div></section>
+<section><h2>Bulletins</h2><ul id="log"></ul></section>
+<section><h2>Scenario and map</h2><button id="export">Export JSON</button><label>Import JSON<input id="import" type="file" accept=".json"></label><label>Use your own map image<input id="img" type="file" accept="image/*"></label><button id="ph">Philippines map</button> <button id="reset">Reset all</button></section>
+</aside></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script src="app.js"></script><script src="features.js"></script></body></html>

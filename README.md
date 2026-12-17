@@ -1,1 +1,16 @@
-# ph-cyclone-desk
+# PH Cyclone Desk
+A fictional Philippine tropical cyclone simulator. Not affiliated with PAGASA.
+
+## Run locally
+Open `index.html` (internet needed for the map and libraries).
+
+## Publish with GitHub Pages
+1. Create a repository and upload these files to its root.
+2. Go to Settings > Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
+
+## Notes
+Movement, intensity, land effect and signal values are simplified for play.
+Data is saved in your browser. Uploaded map images are not saved.
+
+## Added features
+Province signals and rainfall levels (estimated from province center points), signal overrides (marked *), 120-hour forecast cones, season archive with track replay, CSV exports and a custom name list.
