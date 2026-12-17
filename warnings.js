@@ -12,7 +12,7 @@ panel('Warnings','<select id="product"></select><label id="dayl">Forecast day<se
 panel('River basins','<table id="rivers" style="width:100%"></table>');
 for(const k in PRODUCTS)$('product').add(new Option(PRODUCTS[k].t,k));
 const mgeo=L.geoJSON({type:'FeatureCollection',features:MUNIS.map((m,i)=>({type:'Feature',properties:{i},geometry:{type:'MultiPolygon',coordinates:m[5].map(r=>[r])}}))},{renderer:L.canvas(),style:{stroke:false,fill:false}}).addTo(map);
-let picked=null,cache=[];
+let picked=null,cache=[],lastKey='';
 const rate=(s,a,b,h)=>{const[x,y]=ahead(s,h),d=km(a,b,x,y),m=month();
  return(8+s.wind*.14)*Math.exp(-((d/(80+s.wind*.35))**2))+(m>=5&&m<=8&&x>15&&b<121.5&&a>10&&d<1200?4:0)};
 const total=(a,b,day)=>{let sum=0;for(let h=day*24;h<day*24+24;h+=3){let r=0;for(const s of S.storms)r=Math.max(r,rate(s,a,b,h));sum+=r*3}return sum};
@@ -31,8 +31,11 @@ function draw(){
  $('dayl').hidden=!P.days;if($('day').length!==(P.days||1))$('day').replaceChildren(...Array.from({length:P.days||1},(_,i)=>new Option('Day '+(i+1),i)));
  const hr=new Date(S.time+288e5).getUTCHours(),next=P.h.find(h=>h>hr)??P.h[0];
  $('issue').textContent=`Next scheduled issuance: ${(next%12)||12}:00 ${next<12?'AM':'PM'}. Valid: ${P.v}.`;
+ const key=JSON.stringify([S.time,k,day,!!custom,ov,S.storms.map(x=>[x.lat,x.lng,x.wind,x.dir,x.spd])]);
+ if(key!==lastKey){lastKey=key;
  cache=MUNIS.map((m,i)=>ov[i]??level(k,m,day));
  mgeo.eachLayer(l=>{const v=cache[l.feature.properties.i];l.setStyle(v&&!custom?{fill:true,fillColor:P.c[v-1],fillOpacity:.65,stroke:true,color:'#333',weight:.5}:{fill:true,fillOpacity:0,stroke:false})});
+ }
  $('ovl').replaceChildren(new Option('Automatic',''),new Option('No warning',0),...P.l.map((t,i)=>new Option(t,i+1)));$('ovl').value=ov[picked]??'';
  $('wlist').replaceChildren();
  for(let v=P.l.length;v;v--){const g={};cache.forEach((x,i)=>{if(x===v)(g[MUNIS[i][1]]||=[]).push(MUNIS[i][0])});

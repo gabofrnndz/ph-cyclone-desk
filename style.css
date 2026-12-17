@@ -7,3 +7,4 @@ section{background:var(--panel);padding:.75rem;margin-bottom:.5rem}h2{font-size:
 label{display:block;margin:.35rem 0}input,select{width:100%;box-sizing:border-box;padding:.35rem;font:inherit}
 button{background:var(--accent);color:var(--panel);border:0;padding:.45rem .7rem;margin:.2rem 0;font:inherit;cursor:pointer}
 @media(max-width:800px){main{display:block;height:auto}#map{height:60vh}}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav button{padding:.3rem .5rem}nav button[aria-pressed=true]{outline:3px solid var(--ink)}table{font-size:13px}

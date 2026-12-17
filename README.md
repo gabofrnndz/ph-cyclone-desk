@@ -27,3 +27,9 @@ Update 4: forecast track and cone follow the steering flow; forecast table shows
 ## Warnings (warnings.js)
 City and municipal shading for wind signals, rainfall, weather advisory, storm surge, Metro Manila impact-based warnings and general flood advisory, plus river basin levels.
 All triggers are simplified game estimates, not PAGASA methods. Boundaries: github.com/faeldon/philippines-json-maps (MIT, see data/).
+
+Update 6: bulletin centre (bulletins.js) with editable preview, warning areas, numbering and past bulletins; warnings recalculate only when something changes.
+
+Update 7: PAGASA local name sets by season year (naming.js), assigned inside PAR at tropical depression strength; optional international name list.
+
+Update 8: department tabs, dashboard, landfall outlook, marine, regional forecast, dams, stations, more bulletin types and reports (center.js).
