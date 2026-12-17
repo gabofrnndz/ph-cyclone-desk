@@ -19,7 +19,7 @@ render=()=>{S.archive||=[];S.seen||={};S.manual||={};S.names||='';
  for(const id in S.seen)if(!live.has(id)){S.archive.push(S.seen[id]);delete S.seen[id]}
  for(const s of S.storms){const o=S.seen[s.id];S.seen[s.id]={local:s.local,intl:s.intl,sid:s.sid,track:s.track,peak:Math.max(o?.peak||0,...s.hist),first:o?.first||S.time,last:S.time}}
  baseRender();
- if($('cone').checked&&!custom)for(const s of S.storms){const L1=[],R=[];
+ if($('cone').checked&&!custom)for(const s of S.storms.filter(x=>x.id===window.coneId)){const L1=[],R=[];
   let r=s.dir*Math.PI/180;
   HOURS.forEach((h,i)=>{const[a,b]=ahead(s,h),c=Math.cos(a*Math.PI/180),e=ERR[i]/111;
    if(h){const[x,y]=ahead(s,h-3);r=Math.atan2((b-y)*c,a-x)}

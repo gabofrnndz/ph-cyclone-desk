@@ -1,7 +1,7 @@
 panel('Bulletin centre','<label>Type<select id="btype"><option value="auto">Automatic</option><option>Tropical Cyclone Bulletin</option><option>Tropical Cyclone Advisory</option><option>Final Tropical Cyclone Bulletin</option></select></label><button id="issuebtn">Preview bulletin</button><textarea id="btext" rows="14" style="width:100%"></textarea><button id="bpdf">Issue and download PDF</button><select id="bpast"></select>');
 const inPAR=(a,b)=>a>=5&&a<=25&&b<=135&&b>=(a<=15?115:a<=21?115+(a-15)*5/6:120);
 function areas(k){const g={};MUNIS.forEach((m,i)=>{const v=S.ov?.[k]?.[i]??level(k,m,0);if(v)((g[v]||={})[m[1]]||=[]).push(m[0])});
- return Object.keys(g).sort((a,b)=>b-a).map(v=>`${PRODUCTS[k].l[v-1]}\n`+Object.entries(g[v]).map(([p,l])=>`  ${p}: ${l.length>8?l.length+' cities and municipalities':l.join(', ')}`).join('\n')).join('\n')||'None.'}
+ return Object.keys(g).sort((a,b)=>b-a).map(v=>`${PRODUCTS[k].l[v-1]}\n`+Object.entries(g[v]).map(([p,l])=>`  ${p}: ${l.join(', ')}`).join('\n')).join('\n')||'None.'}
 function compose(){const s=cur();if(!s)return'';
  const type=$('btype').value==='auto'||!$('btype').value?`Tropical Cyclone ${inPAR(s.lat,s.lng)?'Bulletin':'Advisory'}`:$('btype').value;
  const no=(S.count?.[s.id]||0)+1,all=S.storms;S.storms=[s];

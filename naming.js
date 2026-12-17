@@ -17,7 +17,7 @@ const beforeNames=render;
 render=()=>{init();
  for(const s of S.storms){
   if(s.pending&&s.wind>=39&&inPAR(s.lat,s.lng)){const list=seasonNames();S.nameCount||=0;s.local=list[S.nameCount]||'Unnamed '+(S.nameCount+1);S.nameCount++;s.pending=false}
-  const intl=lines(S.intlNames);if(!s.intl&&s.wind>=62&&(S.intlCount||0)<intl.length){s.intl=intl[S.intlCount||0];S.intlCount=(S.intlCount||0)+1}}
+  const own=lines(S.intlNames),intl=own.length?own:'Damrey Haikui Kirogi Yun-yeung Koinu Bolaven Sanba Jelawat Ewiniar Maliksi Gaemi Prapiroon Maria Son-Tinh Ampil Wukong Jongdari Shanshan Yagi Leepi Bebinca Pulasan Soulik Cimaron Jebi'.split(' ');if(!s.intl&&s.wind>=62&&(S.intlCount||0)<intl.length){s.intl=intl[S.intlCount||0];S.intlCount=(S.intlCount||0)+1}}
  beforeNames();
  const[a,b]=official(S.year),used=new Set([...S.archive,...Object.values(S.seen)].map(x=>x.local));
  $('official').replaceChildren(...a.map(n=>el('li',{textContent:n+(S.retired.includes(n)?' (retired)':used.has(n)?' (used)':'')})));

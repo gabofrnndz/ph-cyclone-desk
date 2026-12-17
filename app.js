@@ -28,9 +28,9 @@ function render(){
  if(!cur())S.sel=S.storms[0]?.id??null;
  for(const s of S.storms){const [name,col]=cls(s.wind);
   $('list').add(new Option(`${s.local} (${name})`,s.id,false,s.id===S.sel));
-  L.polyline(s.track,{color:col}).addTo(layer);
-  const tip=document.createElement('span');tip.textContent=s.local;
-  L.circleMarker([s.lat,s.lng],{radius:8+cls(s.wind)[2]*2,color:col,fillOpacity:.7}).bindTooltip(tip).on('click',()=>{S.sel=s.id;render()}).addTo(layer);
+  L.polyline(s.track,{color:'#fff',weight:2}).addTo(layer);s.track.forEach((p,i)=>L.circleMarker(p,{radius:4,color:'#0b1726',weight:1,fillColor:cls(s.hist[i]??s.wind)[1],fillOpacity:1,interactive:false}).addTo(layer));
+  const tip=document.createElement('span');tip.textContent=s.local+(s.intl?' ('+s.intl+')':'');
+  L.circleMarker([s.lat,s.lng],{radius:8+cls(s.wind)[2]*2,color:col,fillOpacity:.8,bubblingMouseEvents:false}).bindTooltip(tip,{permanent:true,direction:'right'}).on('click',()=>{S.sel=window.coneId=s.id;render()}).addTo(layer);
  }
  const s=cur();$('edit').hidden=!s;
  if(s){for(const k of ['local','intl','sid','wind','dir','spd'])$(k).value=s[k];

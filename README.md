@@ -33,3 +33,5 @@ Update 6: bulletin centre (bulletins.js) with editable preview, warning areas, n
 Update 7: PAGASA local name sets by season year (naming.js), assigned inside PAR at tropical depression strength; optional international name list.
 
 Update 8: department tabs, dashboard, landfall outlook, marine, regional forecast, dams, stations, more bulletin types and reports (center.js).
+
+Update 9: full-screen interface, front page with saves, track dots, cone on click, rewind, season counters and formatted bulletin PDFs (ui.js, ui.css).
