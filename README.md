@@ -43,3 +43,5 @@ Update 11: phone layout, auto-hiding messages, full area list in PNG maps, clear
 Update 12: season setup on the front page, TCWS warning history, copyable season summary, reset view (extra.js).
 
 Update 13: sharper NAMRIA/PSA boundaries (PSGC 3Q 2026) with province borders.
+
+Update 14: automatic season play, smooth motion, spinning icons, track forecast PNG, simulated satellite, indicators, landfalls, year-end name retirement (motion.js).

@@ -16,3 +16,8 @@ section{border-radius:8px}aside>section:not(:has(h2)){display:none}
 #bar nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%}nav button{white-space:nowrap}
 #map{bottom:var(--bar,100px)}aside{bottom:calc(var(--bar,100px) + 6px)}#toast{bottom:calc(var(--bar,100px) + 6px);pointer-events:none}#toast[hidden]{display:none}
 @media(max-width:700px){#bar{justify-content:flex-start;gap:4px}#ctl{order:-1;width:100%;overflow-x:auto}#ctl time{font-size:11px;margin:0}#ctl button,#ctl select{padding:.3rem .4rem;font-size:12px;white-space:nowrap}#bar>button{display:block;font-size:12px}#pill{font-size:10px;padding:4px 8px}.leaflet-top{top:28px}}
+.cyc{background:none;border:0;cursor:pointer}.cyc svg{animation:spin var(--d,3s) linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+.cyc b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11px}
+.cyc span{position:absolute;left:38px;top:4px;white-space:nowrap;background:#0f1d30dd;color:#fff;padding:1px 6px;border-radius:6px;font-size:12px}
+nav button::before{content:attr(data-i) " "}
+#modal{position:fixed;inset:0;z-index:3000;background:#000a;display:grid;place-items:center}#modal>div{background:var(--panel);padding:16px;border-radius:12px;max-height:80vh;overflow:auto;width:min(440px,92vw)}#modal input[type=text]{width:100%}

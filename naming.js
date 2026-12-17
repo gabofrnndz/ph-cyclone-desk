@@ -7,7 +7,7 @@ const official=y=>{const i=(((y-2025)%4)+4)%4;let[a,b]=SETS[i];
  if(y===2025)a='Auring Bising Crising Dante Emong Fabian Gorio Huaning Isang Jacinto Kiko Lannie Mirasol Nando Opong Paolo Quedan Ramil Salome Tino Uwan Verbena Wilma Yasmin Zoraida';
  return[a.split(' '),b.split(' ')]};
 const lines=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
-const seasonNames=()=>{const own=lines(S.names),[a,b]=official(S.year);return(own.length?own:[...a,...b]).filter(n=>!S.retired.includes(n))};
+const seasonNames=()=>{const own=lines(S.names),[a,b]=official(S.year);return(own.length?own:[...a,...b]).map(n=>S.replace?.[n]||n).filter(n=>!S.retired.includes(n))};
 panel('PAGASA season names','<p id="rule">A local name is given when a system reaches tropical depression strength inside PAR.</p><ol id="official" style="columns:2"></ol><p id="aux"></p><label>International names, one per line, used in order at tropical storm strength<textarea id="intls" rows="3" style="width:100%"></textarea></label>');
 $('names').placeholder='Leave blank to use the PAGASA list for the season year';
 const namedCreate=create;
