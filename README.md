@@ -26,7 +26,7 @@ Update 4: forecast track and cone follow the steering flow; forecast table shows
 
 ## Warnings (warnings.js)
 City and municipal shading for wind signals, rainfall, weather advisory, storm surge, Metro Manila impact-based warnings and general flood advisory, plus river basin levels.
-All triggers are simplified game estimates, not PAGASA methods. Boundaries: github.com/faeldon/philippines-json-maps (MIT, see data/).
+All triggers are simplified game estimates, not PAGASA methods. Boundaries: see data/LICENSE-boundaries.txt.
 
 Update 6: bulletin centre (bulletins.js) with editable preview, warning areas, numbering and past bulletins; warnings recalculate only when something changes.
 
@@ -35,3 +35,11 @@ Update 7: PAGASA local name sets by season year (naming.js), assigned inside PAR
 Update 8: department tabs, dashboard, landfall outlook, marine, regional forecast, dams, stations, more bulletin types and reports (center.js).
 
 Update 9: full-screen interface, front page with saves, track dots, cone on click, rewind, season counters and formatted bulletin PDFs (ui.js, ui.css).
+
+Update 10: bundled libraries and offline land map, PAGASA-style bulletin PDF, PNG/PDF warning maps, Excel names import/export, cone click fix.
+
+Update 11: phone layout, auto-hiding messages, full area list in PNG maps, clearer map labels.
+
+Update 12: season setup on the front page, TCWS warning history, copyable season summary, reset view (extra.js).
+
+Update 13: sharper NAMRIA/PSA boundaries (PSGC 3Q 2026) with province borders.

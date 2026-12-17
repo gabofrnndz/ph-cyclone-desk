@@ -1,5 +1,8 @@
-tiles.setUrl('https://a.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png');
-map.attributionControl.addAttribution('© CARTO');
+tiles.remove();map.createPane('land').style.zIndex=250;
+const landLayer=L.geoJSON({type:'MultiPolygon',coordinates:[...LAND,...MUNIS.flatMap(m=>m[5].map(r=>[r]))]},{pane:'land',renderer:L.canvas({pane:'land'}),interactive:false,style:{color:'#6b7787',weight:.5,fillColor:'#aab1ba',fillOpacity:1}}).addTo(map);
+L.control.layers(null,{'Built-in land map':landLayer,'OpenStreetMap (needs web hosting)':tiles},{position:'topleft'}).addTo(map);
+$('ph').addEventListener('click',()=>tiles.remove());
+$('list').addEventListener('change',()=>window.coneId=+$('list').value,true);
 const body=document.body,drawer=document.querySelector('aside');
 const pill=el('div',{id:'pill'}),bar=el('div',{id:'bar'}),ctl=el('div',{id:'ctl'}),toast=el('div',{id:'toast'});
 const undoStack=[];
@@ -47,3 +50,6 @@ $('bpdf').onclick=()=>{let x=$('btext').value;if(!x.startsWith('FICTIONAL'))x=co
  S.bulls=[{t:head,x},...(S.bulls||[])].slice(0,20);S.log.unshift(`${head}, ${pht(S.time)}`);
  d.save(`PCD-bulletin-${S.log.length}.pdf`);$('btext').value='';render()};
 render();openFront();
+new ResizeObserver(()=>{body.style.setProperty('--bar',bar.offsetHeight+'px');map.invalidateSize()}).observe(bar);
+let toastTimer;const showToast=()=>{toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,5000)};
+new MutationObserver(showToast).observe($('hint'),{childList:true});showToast();

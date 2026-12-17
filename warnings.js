@@ -11,7 +11,8 @@ const BASINS=[['Cagayan',17.6,121.7],['Agno',16,120.5],['Pampanga',15.1,120.8],[
 panel('Warnings','<select id="product"></select><label id="dayl">Forecast day<select id="day"></select></label><p id="issue"></p><p id="picked">Click a city or municipality to override its level.</p><select id="ovl"></select><div id="wlist" style="max-height:260px;overflow:auto"></div><button id="wcsv">Export warnings CSV</button>');
 panel('River basins','<table id="rivers" style="width:100%"></table>');
 for(const k in PRODUCTS)$('product').add(new Option(PRODUCTS[k].t,k));
-const mgeo=L.geoJSON({type:'FeatureCollection',features:MUNIS.map((m,i)=>({type:'Feature',properties:{i},geometry:{type:'MultiPolygon',coordinates:m[5].map(r=>[r])}}))},{renderer:L.canvas(),style:{stroke:false,fill:false}}).addTo(map);
+map.createPane('warn').style.zIndex=350;
+const mgeo=L.geoJSON({type:'FeatureCollection',features:MUNIS.map((m,i)=>({type:'Feature',properties:{i},geometry:{type:'MultiPolygon',coordinates:m[5].map(r=>[r])}}))},{pane:'warn',renderer:L.canvas({pane:'warn'}),style:{stroke:false,fill:false}}).addTo(map);
 let picked=null,cache=[],lastKey='';
 const rate=(s,a,b,h)=>{const[x,y]=ahead(s,h),d=km(a,b,x,y),m=month();
  return(8+s.wind*.14)*Math.exp(-((d/(80+s.wind*.35))**2))+(m>=5&&m<=8&&x>15&&b<121.5&&a>10&&d<1200?4:0)};
