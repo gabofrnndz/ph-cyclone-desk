@@ -21,3 +21,9 @@ section{border-radius:8px}aside>section:not(:has(h2)){display:none}
 .cyc span{position:absolute;left:38px;top:4px;white-space:nowrap;background:#0f1d30dd;color:#fff;padding:1px 6px;border-radius:6px;font-size:12px}
 nav button::before{content:attr(data-i) " "}
 #modal{position:fixed;inset:0;z-index:3000;background:#000a;display:grid;place-items:center}#modal>div{background:var(--panel);padding:16px;border-radius:12px;max-height:80vh;overflow:auto;width:min(440px,92vw)}#modal input[type=text]{width:100%}
+.cyc svg .sp{animation:spin var(--d,3s) linear infinite;transform-origin:center}.cyc svg .ring{animation:spin var(--d,3s) linear infinite;transform-origin:center}.cyc svg{animation:none}
+:root{font-family:'Montserrat','Segoe UI',system-ui,sans-serif}body,button,input,select,textarea{font-family:inherit}
+aside,#bar,#pill,#card{backdrop-filter:blur(14px);box-shadow:0 8px 30px #0006;border:1px solid #ffffff1f}
+section{border:1px solid #ffffff14;background:#172a44}h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+button{border:0;font-weight:600;transition:filter .15s}button:hover{filter:brightness(1.2)}input,select,textarea{border-radius:8px;border:1px solid #ffffff22;background:#0d1b2e;color:var(--ink)}
+.cyc{filter:drop-shadow(0 2px 4px #000a)}#legend small{opacity:.8}

@@ -26,6 +26,7 @@ render=()=>{S.archive||=[];S.seen||={};S.manual||={};S.names||='';
    L1.push([a+e*Math.sin(r),b-e*Math.cos(r)/c]);R.unshift([a-e*Math.sin(r),b+e*Math.cos(r)/c])});
   const[a,b]=ahead(s,120),tip=[];for(let t=-90;t<=90;t+=15){const x=r+t*Math.PI/180,e=ERR[5]/111;tip.push([a+e*Math.cos(x),b+e*Math.sin(x)/Math.cos(a*Math.PI/180)])}
   L.polyline(HOURS.map(h=>ahead(s,h)),{color:'#555',weight:2,dashArray:'2 6'}).addTo(layer);
+  for(const h of[12,24,36,48,72,96,120]){const[a,b]=ahead(s,h),w=fw(s,h),c=cls(w),t=document.createElement('div');t.textContent=h%24===0?`${h}h ${SHORT[c[2]]} ${w}`:`${h}h ${pht(S.time+h*36e5).replace(' PHT','')}: ${SHORT[c[2]]} ${w} km/h, ${press(w)} hPa`;L.circleMarker([a,b],{radius:6,color:'#fff',weight:1.5,fillColor:c[1],fillOpacity:1}).bindTooltip(t,{permanent:h%24===0,direction:'top',offset:[0,-4]}).addTo(layer)}
   L.polygon([...L1,...tip,...R],{color:'#888',weight:1,fillOpacity:.15,interactive:false}).addTo(layer)}
  const fill=(id,data)=>$(id).replaceChildren(...data.map(r=>{const tr=el('tr');r.forEach(v=>tr.append(el('td',{textContent:v})));return tr}));
  const s=cur();fill('fc',s?HOURS.slice(1).map((h,i)=>{const[a,b]=ahead(s,h);return[`+${h} h`,`${a.toFixed(1)}°N ${b.toFixed(1)}°E`,`±${ERR[i+1]} km`]}):[]);

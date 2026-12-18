@@ -3,7 +3,7 @@ const REG=pts('NCR,14.6,121;CAR,17.1,121;Ilocos,16.6,120.4;Cagayan Valley,17.3,1
 const SEAS=pts('Northern Luzon seaboard,19.5,121.5;Eastern Luzon seaboard,15.5,123;Western Luzon seaboard,15.5,119;Southern Luzon seaboard,13,123.5;Eastern Visayas seaboard,11.5,126.3;Western Visayas seaboard,10.8,121.5;Palawan waters,10,118;Eastern Mindanao seaboard,8,127;Western Mindanao waters,7,121');
 const STN=pts('Manila,14.6,121;Baguio,16.4,120.6;Tuguegarao,17.6,121.7;Legazpi,13.15,123.75;Puerto Princesa,9.75,118.75;Iloilo,10.7,122.55;Cebu,10.3,123.9;Tacloban,11.25,125;Zamboanga,6.9,122.1;Davao,7.1,125.6');
 const DAMS=pts('Angat,14.9,121.2;Ipo,14.87,121.15;La Mesa,14.72,121.07;Ambuklao,16.46,120.75;Binga,16.4,120.73;San Roque,16.15,120.68;Pantabangan,15.8,121.1;Magat,16.82,121.45;Caliraya,14.3,121.5');
-const local=(a,b)=>Math.round(Math.max(0,...S.storms.map(s=>s.wind*Math.max(0,1-Math.max(0,km(a,b,s.lat,s.lng)-40)/(120+s.wind*1.4)))));
+const local=(a,b)=>Math.round(Math.max(0,...S.storms.map(s=>windAt(s,0,a,b))));
 const rain=(a,b)=>Math.max(0,...S.storms.map(s=>rate(s,a,b,0)));
 const sky=mm=>mm>100?'Intense rain':mm>30?'Rainy':mm>3?'Scattered showers':'Fair, isolated thunderstorms';
 function landfall(s){for(let h=0;h<=120;h+=3){const[a,b]=ahead(s,h),m=MUNIS.find(m=>m[2]&&km(a,b,m[3],m[4])<30);if(m)return`${m[0]}, ${m[1]} in about ${h} h`}return'none within 120 h'}

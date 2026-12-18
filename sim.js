@@ -16,12 +16,12 @@ advance=()=>{init();
    s.dir=Math.round((s.dir+((target-s.dir+540)%360-180)*.07+(rnd()-.5)*10*S.env.var+360)%360);
    s.spd=Math.round(Math.max(8,Math.min(45,s.spd+(s.lat<ridge?0:1)+(rnd()-.5)*3)))}
   const[a,b]=ahead(s,3);s.lat=a;s.lng=b;
-  const land=!custom&&b>120&&b<126.5&&a>6&&a<18.6;
-  const d=land?-s.wind*.09-2:(e.pi-s.wind)*.035-Math.max(0,e.shear-10)*.4+(e.rh-68)*.08+(rnd()-.45)*7*S.env.var;
+  const land=!custom&&!!landAt(a,b);
+  const d=dW(s,e,land);
   s.wind=Math.max(0,Math.min(315,Math.round(s.wind+d)));
   s.track.push([a,b]);s.hist.push(s.wind)}
  S.storms=S.storms.filter(s=>s.wind>=22&&s.lat<45&&s.lng>95&&s.lng<170);
- if(S.storms.length<4&&rnd()<RATE[month()]/240){const west=S.basin==='wps';spawn(7+rnd()*12,west?112+rnd()*7:133+rnd()*12-S.env.enso*-3)}
+ genesis();
  render()};
 let playing;
 function stop(){clearInterval(playing);playing=null;$('endless').textContent='Play'}
@@ -64,10 +64,7 @@ $('wiki').onclick=()=>{const a=el('a',{download:`season-${S.year}.txt`,href:URL.
 map.on('click',e=>{const{lat,lng}=e.latlng,v=env(lat,lng);$('diag').textContent=`${lat.toFixed(1)}°N ${lng.toFixed(1)}°E: sea ${v.sst.toFixed(1)}°C, shear ${v.shear.toFixed(0)} kt, humidity ${v.rh}%.`});
 document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k===' '){e.preventDefault();toggle()}else if(k==='n')advance();else if(k==='a')$('add').click();else if(k==='s')disturb();else if(k==='f'){$('follow').checked=!$('follow').checked;render()}};
 const base=render;
-render=()=>{base();const s=cur();if(!s)return;let w=s.wind,t=0;
- [...$('fc').children].forEach((row,i)=>{for(;t<(i+1)*24;t+=3){const[a,b]=ahead(s,t+3),e=env(a,b),land=!custom&&b>120&&b<126.5&&a>6&&a<18.6;
-   w=Math.max(0,w+(land?-w*.09-2:(e.pi-w)*.035-Math.max(0,e.shear-10)*.4+(e.rh-68)*.08))}
-  row.append(el('td',{textContent:w<22?'Dissipated':Math.round(w)+' km/h'}))})};
+render=()=>{base();const s=cur();if(!s)return;[...$('fc').children].forEach((row,i)=>{const w=fw(s,(i+1)*24);row.append(el('td',{textContent:w<22?'Dissipated':w+' km/h'}))})};
 if(window.p5)new p5(p=>{p.setup=()=>p.createCanvas(280,200);p.draw=()=>{p.background(16,42,56);const s=cur();if(!s)return;p.translate(140,100);p.rotate(-p.frameCount*(.005+s.wind/6000));p.noStroke();
  for(let arm=0;arm<4;arm++)for(let i=0;i<60;i++){const r=10+i*(.6+s.wind/400),t=arm*p.HALF_PI+i*.11;p.fill(230,240,245,Math.max(20,s.wind-i*2.5));p.circle(r*Math.cos(t),r*Math.sin(t),14-i*.15)}
  p.fill(235,242,246,Math.min(255,60+s.wind));p.circle(0,0,28);if(s.wind>=118){p.fill(16,42,56);p.circle(0,0,9)}}},$('structure'));

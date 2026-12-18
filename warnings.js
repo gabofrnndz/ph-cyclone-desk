@@ -13,11 +13,11 @@ panel('River basins','<table id="rivers" style="width:100%"></table>');
 for(const k in PRODUCTS)$('product').add(new Option(PRODUCTS[k].t,k));
 map.createPane('warn').style.zIndex=350;
 const mgeo=L.geoJSON({type:'FeatureCollection',features:MUNIS.map((m,i)=>({type:'Feature',properties:{i},geometry:{type:'MultiPolygon',coordinates:m[5].map(r=>[r])}}))},{pane:'warn',renderer:L.canvas({pane:'warn'}),style:{stroke:false,fill:false}}).addTo(map);
-let picked=null,cache=[],lastKey='';
+let picked=null,cache=[],lastKey='';const surgeLayer=L.layerGroup().addTo(map);
 const rate=(s,a,b,h)=>{const[x,y]=ahead(s,h),d=km(a,b,x,y),m=month();
  return(8+s.wind*.14)*Math.exp(-((d/(80+s.wind*.35))**2))+(m>=5&&m<=8&&x>15&&b<121.5&&a>10&&d<1200?4:0)};
 const total=(a,b,day)=>{let sum=0;for(let h=day*24;h<day*24+24;h+=3){let r=0;for(const s of S.storms)r=Math.max(r,rate(s,a,b,h));sum+=r*3}return sum};
-const wsig=(a,b,from=0,to)=>{let sig=0;[36,24,18,12,12].forEach((lead,i)=>{for(const s of S.storms)for(let h=from;h<=(to??lead);h+=6){const[x,y]=ahead(s,h),w=s.wind*Math.max(0,1-Math.max(0,km(a,b,x,y)-40)/(120+s.wind*1.4));if(cls(w)[2]>i)sig=i+1}});return sig};
+const wsig=(a,b,from=0,to)=>{let sig=0;[36,24,18,12,12].forEach((lead,i)=>{for(const s of S.storms)for(let h=from;h<=(to??lead);h+=6){const w=windAt(s,h,a,b);if(cls(w)[2]>i)sig=i+1}});return sig};
 const over=(v,t)=>t.filter(x=>v>x).length;
 function level(k,[,prov,coast,a,b],day){
  if(k==='tcws')return wsig(a,b);
@@ -25,7 +25,7 @@ function level(k,[,prov,coast,a,b],day){
  if(k==='wa')return over(total(a,b,day),[50,100,200]);
  if(k==='gfa')return over(total(a,b,0),[30,80,150]);
  if(k==='ibf'){if(prov!=='Metro Manila')return 0;const w=wsig(a,b,day*24,day*24+24);return Math.max(over(total(a,b,day),[50,100,200]),w>=4?3:w>=3?2:w?1:0)}
- if(!coast)return 0;let m=0;for(const s of S.storms)for(let h=0;h<=48;h+=6){const[x,y]=ahead(s,h);m=Math.max(m,(s.wind/185)**2*3.5*Math.max(0,1-km(a,b,x,y)/250))}
+ if(!coast)return 0;let m=0;for(const s of S.storms)for(let h=0;h<=48;h+=6){const[x,y]=ahead(s,h);m=Math.max(m,(fw(s,h)/185)**2*3.5*Math.max(0,1-km(a,b,x,y)/250))}
  return m>3?3:m>=2?2:m>.5?1:0}
 function draw(){
  S.ov||={};const k=PRODUCTS[$('product').value]?$('product').value:'tcws',P=PRODUCTS[k],day=+$('day').value||0,ov=S.ov[k]||={};
@@ -35,7 +35,7 @@ function draw(){
  const key=JSON.stringify([S.time,k,day,!!custom,ov,S.storms.map(x=>[x.lat,x.lng,x.wind,x.dir,x.spd])]);
  if(key!==lastKey){lastKey=key;
  cache=MUNIS.map((m,i)=>ov[i]??level(k,m,day));
- mgeo.eachLayer(l=>{const v=cache[l.feature.properties.i];l.setStyle(v&&!custom?{fill:true,fillColor:P.c[v-1],fillOpacity:.65,stroke:true,color:'#333',weight:.5}:{fill:true,fillOpacity:0,stroke:false})});
+ mgeo.eachLayer(l=>{const v=cache[l.feature.properties.i];l.setStyle(v&&!custom&&k!=='surge'?{fill:true,fillColor:P.c[v-1],fillOpacity:.65,stroke:true,color:'#333',weight:.5}:{fill:true,fillOpacity:0,stroke:false})});surgeLayer.clearLayers();if(k==='surge'&&!custom)cache.forEach((v,i)=>{if(v)for(const sg of coastSegs(i))L.polyline(sg,{pane:'warn',color:P.c[v-1],weight:5,interactive:false}).addTo(surgeLayer)});
  }
  $('ovl').replaceChildren(new Option('Automatic',''),new Option('No warning',0),...P.l.map((t,i)=>new Option(t,i+1)));$('ovl').value=ov[picked]??'';
  $('wlist').replaceChildren();

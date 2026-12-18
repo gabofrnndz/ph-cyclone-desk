@@ -2,7 +2,9 @@ const icons='📡🌀📈⚠️📋⛅💧🌡️🔭🗄️⚙️'.match(/\p{Ex
 [...nav.children].forEach((b,i)=>b.dataset.i=icons[i]);
 panel('Indicators and imagery','<label><input type="checkbox" id="ind" checked style="width:auto"> Intensity indicator</label><label><input type="checkbox" id="lfon" checked style="width:auto"> Landfall indicator</label><label><input type="checkbox" id="sat" style="width:auto"> Simulated satellite overlay</label><button id="satpng">Download satellite PNG</button> <button id="fcpng">Download track forecast PNG</button><h2 style="margin-top:8px">10-minute sustained wind scale</h2><ul id="scale"><li>TD 39–61 km/h (22–33 kt)</li><li>TS 62–88 km/h (34–47 kt)</li><li>STS 89–117 km/h (48–63 kt)</li><li>TY 118–184 km/h (64–99 kt)</li><li>STY 185 km/h or more (100 kt or more)</li></ul><p id="onemin"></p><ul id="lflist"></ul>');
 TABS.Monitoring.push('Indicators and imagery');
-const CAT=['L','D','S','ST','T','SU'],SHORT=['LPA','TD','TS','STS','TY','STY'];
+const CAT=['L','D','S','ST','T','SU'],SHORT=['LPA','TD','TS','STS','TY','STY'],ARMS='M-4-9C-6-17 5-20 15-14C7-15 5-10 6-4ZM4 9C6 17-5 20-15 14C-7 15-5 10-6 4Z',LET=['L','D','S','','T',''];
+function sym(g,x,y,c,r=10){g.save();g.translate(x,y);g.scale(r/10,r/10);g.fillStyle='#000';g.strokeStyle='#000';if(c===5||c===3)g.fill(new Path2D(ARMS));g.beginPath();g.arc(0,0,9,0,7);g.fillStyle=c===3?'#fff':'#000';g.fill();g.lineWidth=2;g.stroke();if(LET[c]){g.fillStyle='#fff';g.font='bold 13px Arial';g.textAlign='center';g.fillText(LET[c],0,4.5)}g.restore()}
+function svgSym(c,col,w){const spin=c===5||c===3,d=(4-w/90).toFixed(1);return `<svg width="38" height="38" viewBox="-19 -19 38 38" style="overflow:visible;--d:${d}s">${spin?`<path class="sp" d="${ARMS}" fill="#000" stroke="#fff" stroke-width=".8"/>`:`<circle class="ring" r="14" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 4"/>`}<circle r="9" fill="${c===3?'#fff':'#000'}" stroke="${spin?'#fff':col}" stroke-width="2"/>${c===3?'':`<text y="4.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial">${LET[c]}</text>`}</svg>`}
 /* smooth motion */
 const marks={},moving=L.layerGroup().addTo(map),flags=L.layerGroup().addTo(map);
 function place(m,t){const k=Math.min(1,(t-m.t0)/m.dur),p=[m.a[0]+(m.b[0]-m.a[0])*k,m.a[1]+(m.b[1]-m.a[1])*k];m.mk.setLatLng(p);m.line.setLatLngs([m.a,p])}
@@ -12,8 +14,8 @@ function sync(){const live=new Set();
   let m=marks[s.id];if(!m){m=marks[s.id]={mk:L.marker(to,{zIndexOffset:500}).addTo(moving).on('click',()=>{S.sel=window.coneId=+s.id;render()}),line:L.polyline([],{color:'#fff',weight:2,interactive:false}).addTo(moving),a:to,b:to,t0:0,dur:1,key:''}}
   if(m.b[0]!==to[0]||m.b[1]!==to[1]){m.a=n>1?s.track[n-2]:to;m.b=to;m.t0=performance.now();m.dur=playing?+$('speed').value:500}
   const key=[c[2],s.wind,s.local,s.intl,$('ind').checked].join();
-  if(key!==m.key){m.key=key;const box=el('div');box.innerHTML=`<svg width="34" height="34" viewBox="-17 -17 34 34" style="--d:${(4-s.wind/90).toFixed(1)}s;overflow:visible"><path d="M-9 -3C-9-14 4-18 14-13C5-12 9-8 9 0ZM9 3C9 14-4 18-14 13C-5 12-9 8-9 0Z" fill="${c[1]}" stroke="#fff"/><circle r="9" fill="${c[1]}" stroke="#fff"/></svg><b></b><span></span>`;
-   box.querySelector('b').textContent=CAT[c[2]];box.querySelector('span').textContent=s.local+(s.intl?' ('+s.intl+')':'')+($('ind').checked?` · ${SHORT[c[2]]} ${s.wind} km/h`:'');
+  if(key!==m.key){m.key=key;const box=el('div');box.innerHTML=svgSym(c[2],c[1],s.wind)+'<span></span>';
+   box.querySelector('span').textContent=s.local+(s.intl?' ('+s.intl+')':'')+($('ind').checked?` · ${SHORT[c[2]]} ${s.wind} km/h`:'');
    m.mk.setIcon(L.divIcon({className:'cyc',html:box,iconSize:[34,34]}))}}
  for(const id in marks)if(!live.has(id)){moving.removeLayer(marks[id].mk);moving.removeLayer(marks[id].line);delete marks[id]}}
 /* landfall */
@@ -48,10 +50,10 @@ function forecastCanvas(s){const c=el('canvas',{width:900,height:750}),g=c.getCo
  g.globalAlpha=.45;g.drawImage(off,0,0);g.globalAlpha=1;
  g.strokeStyle='#1a1ae0';g.lineWidth=2;path(s.track);g.stroke();s.track.filter((_,i)=>i%2===0).forEach(p=>disc(p[0],p[1],4,'#1a1ae0'));
  g.strokeStyle='#000';path(F.map(f=>f.p));g.stroke();g.font='bold 12px Arial';
- F.forEach((f,i)=>{const[a,b]=f.p,x=X(b),y=Y(a);disc(a,b,9,'#000');g.fillStyle='#fff';g.textAlign='center';g.fillText(CAT[cls(f.w)[2]],x,y+4);
+ F.forEach((f,i)=>{const[a,b]=f.p,x=X(b),y=Y(a);sym(g,x,y,cls(f.w)[2],10);g.font='bold 12px Arial';
   const left=i%2,ly=y+(left?14:-14);g.strokeStyle='#555';g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+(left?-40:40),ly);g.stroke();g.fillStyle='#000';g.textAlign=left?'right':'left';g.fillText(pht(S.time+f.h*36e5).replace(' PHT',''),x+(left?-42:42),ly+4)});
  g.textAlign='left';g.fillStyle='#000';g.fillRect(0,0,900,54);g.fillStyle='#fff';g.font='bold 18px Arial';g.fillText(`Track and Intensity Forecast of ${cls(s.wind)[0]} ${s.local.toUpperCase()}${s.intl?' {'+s.intl.toUpperCase()+'}':''}`,14,23);g.font='13px Arial';g.fillText(`${pht(S.time)}  |  SIMULATION ONLY - NOT AN OFFICIAL PAGASA PRODUCT`,14,44);
- g.fillStyle='#fffd';g.fillRect(690,66,198,186);g.fillStyle='#000';['Legend','SU  Super Typhoon','T  Typhoon','ST  Severe Tropical Storm','S  Tropical Storm','D  Tropical Depression','L  Low Pressure Area','Yellow: strong winds','Red: storm-force winds'].forEach((t,i)=>g.fillText(t,700,86+i*19));return c}
+ g.fillStyle='#fffd';g.fillRect(690,66,198,200);g.fillStyle='#000';g.textAlign='left';g.font='bold 14px Arial';g.fillText('Legend',700,86);g.font='13px Arial';['Super Typhoon','Typhoon','Severe Tropical Storm','Tropical Storm','Tropical Depression','Low Pressure Area'].forEach((t,i)=>{sym(g,718,106+i*21,5-i,8);g.fillStyle='#000';g.fillText(t,736,111+i*21)});g.fillStyle='#e8d25a';g.fillRect(700,236,16,8);g.fillStyle='#000';g.fillText('Strong winds (39 km/h+)',722,244);g.fillStyle='#c03030';g.fillRect(700,252,16,8);g.fillStyle='#000';g.fillText('Storm-force winds (89 km/h+)',722,260);return c}
 trackCanvas=forecastCanvas;
 const download=(c,name)=>el('a',{href:c.toDataURL('image/png'),download:name}).click();
 $('satpng').onclick=()=>download(satCanvas(),'PCD-satellite.png');
@@ -74,5 +76,5 @@ const beforeYear=advance;
 advance=()=>{if(document.getElementById('modal'))return;if(new Date(S.time+396e5).getUTCFullYear()>S.year)return retirement();beforeYear()};
 $('step').onclick=()=>advance();
 /* seasons run on their own */
-front.addEventListener('click',e=>{if(!front.hidden)return;if(e.target.id==='fnew'){S.lf=[];disturb()}if(!playing)toggle()});
+front.addEventListener('click',e=>{if(!front.hidden)return;if(e.target.id==='fnew')S.lf=[];if(!playing)toggle()});
 $('speed').value='1500';render();
