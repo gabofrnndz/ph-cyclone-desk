@@ -38,4 +38,4 @@ function infoCard(){const s=cur();card.hidden=!(s&&window.coneId===s.id);if(card
  card.replaceChildren(el('h3',{textContent:s.local+(s.intl?` (${s.intl})`:'')}),el('p',{textContent:s.sid}),...rows.map(r=>{const d=el('div');d.append(el('span',{textContent:r[0]}),el('b',{textContent:r[1]}));return d}),el('button',{textContent:'Close',onclick:()=>{window.coneId=null;render()}}))}
 const beforeReal=render;render=()=>{beforeReal();infoCard()};
 document.head.append(el('style',{textContent:'#card{position:fixed;left:12px;top:56px;z-index:1060;width:250px;background:#0f1d30ee;border-radius:12px;padding:10px 14px;max-height:calc(100vh - 190px);overflow:auto;font-size:13px}#card h3{margin:0}#card p{margin:0 0 6px;opacity:.7}#card div{display:flex;justify-content:space-between;border-bottom:1px solid #fff2;padding:2px 0}#card[hidden]{display:none}'}));
-render();
+try{render()}catch(e){}

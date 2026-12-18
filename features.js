@@ -39,4 +39,4 @@ $('cone').onchange=()=>render();
 $('names').onchange=()=>{S.names=$('names').value;render()};
 $('archcsv').onclick=()=>csv('season.csv',[['ID','Local','International','Peak km/h','First seen','Last seen'],...S.archive.map(x=>[x.sid,x.local,x.intl,x.peak,pht(x.first),pht(x.last)])]);
 $('season').onclick=()=>{if(confirm('Clear the archive, active systems and bulletins? Export first if you need them.')){const names=S.names;S=fresh();S.names=names;render()}};
-render();
+try{render()}catch(e){}

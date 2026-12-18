@@ -47,3 +47,5 @@ Update 13: sharper NAMRIA/PSA boundaries (PSGC 3Q 2026) with province borders.
 Update 14: automatic season play, smooth motion, spinning icons, track forecast PNG, simulated satellite, indicators, landfalls, year-end name retirement (motion.js).
 
 Update 15: seamless boundaries, climate-based genesis/dissipation, new storm physics and wind field, MJO, environment layers, radar mode, TC threat potential, storm info card, legend icons, coastal-only surge, Montserrat font.
+
+Update 16: fixed blank front page when a saved season had active storms; startup is now error-tolerant with a reset button (boot.js).

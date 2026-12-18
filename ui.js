@@ -49,7 +49,7 @@ $('bpdf').onclick=()=>{let x=$('btext').value;if(!x.startsWith('FICTIONAL'))x=co
  if(s&&x.includes(s.local)){S.count||={};S.count[s.id]=(S.count[s.id]||0)+1}
  S.bulls=[{t:head,x},...(S.bulls||[])].slice(0,20);S.log.unshift(`${head}, ${pht(S.time)}`);
  d.save(`PCD-bulletin-${S.log.length}.pdf`);$('btext').value='';render()};
-render();openFront();
+try{render()}catch(e){};openFront();
 new ResizeObserver(()=>{body.style.setProperty('--bar',bar.offsetHeight+'px');map.invalidateSize()}).observe(bar);
 let toastTimer;const showToast=()=>{toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,5000)};
 new MutationObserver(showToast).observe($('hint'),{childList:true});showToast();

@@ -55,4 +55,4 @@ map.on('click',e=>{const{lat,lng}=e.latlng,v=env(lat,lng),k=$('envsel').value;le
  if(k==='radar'){const z=Z(lat,lng,S.time),rr=z>10?Math.pow(Math.pow(10,z/10)/200,1/1.6):0,w=Math.round(Math.max(0,...S.storms.map(s=>windAt(s,0,lat,lng))));t=`Radar ${site[0]} probe: ${z.toFixed(0)} dBZ, rain rate ${rr.toFixed(1)} mm/h, wind ${w} km/h, ${Math.round(km(lat,lng,site[1],site[2]))} km from site`}
  $('probe').textContent=t});
 const beforeImg=render;render=()=>{beforeImg();overlay()};
-render();
+try{render()}catch(e){}

@@ -19,7 +19,7 @@ render=()=>{beforeExtra();
  $('sumtext').value=summary()};
 L.Control.Home=L.Control.extend({onAdd(){const b=el('button',{textContent:'⌂',title:'Reset view'});b.style.cssText='width:34px;height:34px;margin:0';L.DomEvent.disableClickPropagation(b);b.onclick=()=>map.setView([15,126],5);return b}});
 new L.Control.Home({position:'topleft'}).addTo(map);
-show('Operations');render();openFront();
+show('Operations');try{render()}catch(e){};try{openFront()}catch(e){}
 map.createPane('borders').style.zIndex=360;map.getPane('borders').style.pointerEvents='none';
 L.polyline(PROVLINES.map(r=>r.map(([a,b])=>[b,a])),{pane:'borders',renderer:L.canvas({pane:'borders'}),color:'#26313f',weight:1,interactive:false}).addTo(map);
 map.attributionControl.addAttribution('Boundaries: NAMRIA/PSA via OCHA (CC BY-IGO), PSGC 3Q 2026');

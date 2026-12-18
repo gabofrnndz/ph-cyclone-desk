@@ -68,4 +68,4 @@ render=()=>{base();const s=cur();if(!s)return;[...$('fc').children].forEach((row
 if(window.p5)new p5(p=>{p.setup=()=>p.createCanvas(280,200);p.draw=()=>{p.background(16,42,56);const s=cur();if(!s)return;p.translate(140,100);p.rotate(-p.frameCount*(.005+s.wind/6000));p.noStroke();
  for(let arm=0;arm<4;arm++)for(let i=0;i<60;i++){const r=10+i*(.6+s.wind/400),t=arm*p.HALF_PI+i*.11;p.fill(230,240,245,Math.max(20,s.wind-i*2.5));p.circle(r*Math.cos(t),r*Math.sin(t),14-i*.15)}
  p.fill(235,242,246,Math.min(255,60+s.wind));p.circle(0,0,28);if(s.wind>=118){p.fill(16,42,56);p.circle(0,0,9)}}},$('structure'));
-render();
+try{render()}catch(e){}

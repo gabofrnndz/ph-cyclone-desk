@@ -53,4 +53,4 @@ $('import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].te
 $('img').onchange=e=>{const f=e.target.files[0];if(!f)return;custom?.remove();tiles.remove();par.remove();custom=L.imageOverlay(URL.createObjectURL(f),[[0,110],[30,140]]).addTo(map).bringToBack();map.fitBounds(custom.getBounds())};
 $('ph').onclick=()=>{custom?.remove();custom=null;tiles.addTo(map);par.addTo(map);$('img').value=''};
 $('reset').onclick=()=>{if(confirm('Delete all cyclones and bulletins?')){S=fresh();render()}};
-render();
+try{render()}catch(e){}

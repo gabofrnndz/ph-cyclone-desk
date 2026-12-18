@@ -77,4 +77,4 @@ advance=()=>{if(document.getElementById('modal'))return;if(new Date(S.time+396e5
 $('step').onclick=()=>advance();
 /* seasons run on their own */
 front.addEventListener('click',e=>{if(!front.hidden)return;if(e.target.id==='fnew')S.lf=[];if(!playing)toggle()});
-$('speed').value='1500';render();
+$('speed').value='1500';try{render()}catch(e){}

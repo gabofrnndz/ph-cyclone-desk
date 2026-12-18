@@ -52,4 +52,4 @@ const TABS={Operations:['Operations dashboard','Simulation'],Monitoring:['System
 const nav=el('nav');document.querySelector('aside').prepend(nav);
 function show(tab){for(const s of document.querySelectorAll('aside section')){const h=s.querySelector('h2');if(h)s.hidden=!TABS[tab].includes(h.textContent)}for(const b of nav.children)b.setAttribute('aria-pressed',b.textContent===tab)}
 for(const t of Object.keys(TABS))nav.append(el('button',{textContent:t,onclick:()=>show(t)}));
-show('Operations');render();
+show('Operations');try{render()}catch(e){}

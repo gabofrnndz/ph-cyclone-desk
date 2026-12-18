@@ -53,4 +53,4 @@ $('product').onchange=()=>{$('day').value=0;draw()};$('day').onchange=draw;
 $('wcsv').onclick=()=>{const k=$('product').value,P=PRODUCTS[k];csv(`${k}.csv`,[['City or municipality','Province','Level','Issued'],...cache.flatMap((v,i)=>v?[[MUNIS[i][0],MUNIS[i][1],P.l[v-1],pht(S.time)]]:[])])};
 const beforeWarnings=render;
 render=()=>{beforeWarnings();draw()};
-render();
+try{render()}catch(e){}

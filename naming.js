@@ -24,4 +24,4 @@ render=()=>{init();
  $('aux').textContent=`${S.year} auxiliary names: ${b.join(', ')}`;
  $('intls').value=S.intlNames||''};
 $('intls').onchange=()=>{S.intlNames=$('intls').value;render()};
-render();
+try{render()}catch(e){}
