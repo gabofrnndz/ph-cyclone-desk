@@ -15,7 +15,7 @@ function sync(){const live=new Set();
   if(m.b[0]!==to[0]||m.b[1]!==to[1]){m.a=n>1?s.track[n-2]:to;m.b=to;m.t0=performance.now();m.dur=playing?+$('speed').value:500}
   const key=[c[2],s.wind,s.local,s.intl,$('ind').checked].join();
   if(key!==m.key){m.key=key;const box=el('div');box.innerHTML=svgSym(c[2],c[1],s.wind)+'<span></span>';
-   box.querySelector('span').textContent=s.local+(s.intl?' ('+s.intl+')':'')+($('ind').checked?` · ${SHORT[c[2]]} ${s.wind} km/h`:'');
+   {const sp=box.querySelector('span');sp.textContent=s.local+(s.intl?' ('+s.intl+')':'');if($('ind').checked)sp.append(el('small',{textContent:`${SHORT[c[2]]} · ${s.wind} km/h · ${press(s.wind)} hPa`}))}
    m.mk.setIcon(L.divIcon({className:'cyc',html:box,iconSize:[34,34]}))}}
  for(const id in marks)if(!live.has(id)){moving.removeLayer(marks[id].mk);moving.removeLayer(marks[id].line);delete marks[id]}}
 /* landfall */

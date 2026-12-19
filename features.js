@@ -17,7 +17,7 @@ const baseRender=render;
 render=()=>{S.archive||=[];S.seen||={};S.manual||={};S.names||='';
  const live=new Set(S.storms.map(s=>String(s.id)));
  for(const id in S.seen)if(!live.has(id)){S.archive.push(S.seen[id]);delete S.seen[id]}
- for(const s of S.storms){const o=S.seen[s.id];S.seen[s.id]={local:s.local,intl:s.intl,sid:s.sid,track:s.track,peak:Math.max(o?.peak||0,...s.hist),first:o?.first||S.time,last:S.time}}
+ for(const s of S.storms){const o=S.seen[s.id];S.seen[s.id]={local:s.local,intl:s.intl,sid:s.sid,track:s.track,hist:s.hist,peak:Math.max(o?.peak||0,...s.hist),first:o?.first||S.time,last:S.time}}
  baseRender();
  if($('cone').checked&&!custom)for(const s of S.storms.filter(x=>x.id===window.coneId)){const L1=[],R=[];
   let r=s.dir*Math.PI/180;

@@ -34,7 +34,7 @@ function draw(){
  $('issue').textContent=`Next scheduled issuance: ${(next%12)||12}:00 ${next<12?'AM':'PM'}. Valid: ${P.v}.`;
  const key=JSON.stringify([S.time,k,day,!!custom,ov,S.storms.map(x=>[x.lat,x.lng,x.wind,x.dir,x.spd])]);
  if(key!==lastKey){lastKey=key;
- cache=MUNIS.map((m,i)=>ov[i]??level(k,m,day));
+ cache=MUNIS.map((m,i)=>k==='surge'&&!m[2]?0:ov[i]??level(k,m,day));
  mgeo.eachLayer(l=>{const v=cache[l.feature.properties.i];l.setStyle(v&&!custom&&k!=='surge'?{fill:true,fillColor:P.c[v-1],fillOpacity:.65,stroke:true,color:'#333',weight:.5}:{fill:true,fillOpacity:0,stroke:false})});surgeLayer.clearLayers();if(k==='surge'&&!custom)cache.forEach((v,i)=>{if(v)for(const sg of coastSegs(i))L.polyline(sg,{pane:'warn',color:P.c[v-1],weight:5,interactive:false}).addTo(surgeLayer)});
  }
  $('ovl').replaceChildren(new Option('Automatic',''),new Option('No warning',0),...P.l.map((t,i)=>new Option(t,i+1)));$('ovl').value=ov[picked]??'';

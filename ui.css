@@ -28,3 +28,6 @@ section{border:1px solid #ffffff14;background:#172a44}h2{font-size:.78rem;letter
 button{border:0;font-weight:600;transition:filter .15s}button:hover{filter:brightness(1.2)}input,select,textarea{border-radius:8px;border:1px solid #ffffff22;background:#0d1b2e;color:var(--ink)}
 .cyc{filter:drop-shadow(0 2px 4px #000a)}#legend small{opacity:.8}
 .cyc svg .sp{transform-box:view-box;transform-origin:0 0}.cyc svg .ring{display:none}
+.cyc span{background:none!important;padding:0!important;border-radius:0!important;font-size:17px;font-weight:700;color:#fff;left:30px;top:-2px;line-height:1.15;text-shadow:0 0 3px #000,0 0 4px #000,0 1px 5px #000}
+.cyc span small{display:block;font-size:12px;font-weight:600;opacity:.95}
+.analysing .cyc:not(.ghost) span{opacity:.3}

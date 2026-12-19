@@ -31,6 +31,7 @@ const segC={};function coastSegs(i){if(segC[i])return segC[i];mask||buildMask();
   const sea=!isLand(my+ny,mx+nx)||!isLand(my-ny,mx-nx);if(sea){if(!cur.length)cur.push([b,a]);cur.push([d,c])}else if(cur.length){out.push(cur);cur=[]}}if(cur.length){out.push(cur);cur=[]}}
  return segC[i]=out}
 /* storm information card */
+try{const len=sg=>sg.reduce((t,l)=>t+l.reduce((u,p,i)=>i?u+Math.hypot(p[0]-l[i-1][0],p[1]-l[i-1][1]):u,0),0);MUNIS.forEach((m,i)=>{m[2]=len(coastSegs(i))>=.03?1:0})}catch(e){console.error(e)}
 const card=el('div',{id:'card'});document.body.append(card);
 function infoCard(){const s=cur();card.hidden=!(s&&window.coneId===s.id);if(card.hidden)return;
  const c=cls(s.wind),e=env(s.lat,s.lng),peak=Math.max(...s.hist),dist=s.track.reduce((t,p,i)=>i?t+km(p[0],p[1],s.track[i-1][0],s.track[i-1][1]):0,0),lf=(S.lf||[]).filter(f=>f.name===s.local).length;

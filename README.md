@@ -51,3 +51,7 @@ Update 15: seamless boundaries, climate-based genesis/dissipation, new storm phy
 Update 16: fixed blank front page when a saved season had active storms; startup is now error-tolerant with a reset button (boot.js).
 
 Update 17: icon swirl rotates inside the icon (no ring).
+
+Update 18: coastal-only surge towns, past-step analysis, speed and analysis shortcuts, larger plain storm names (analysis.js).
+
+Update 19: wind signal PNG now follows the PAGASA bulletin map format (tcws.js).
